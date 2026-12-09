@@ -2,27 +2,19 @@
   "name": "dosecare",
   "private": true,
   "version": "1.0.0",
-  "type": "module",
+  "description": "DoseCare - real-time medication reminder app (website + React Native app)",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "lucide-react": "^0.468.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-native": "^0.76.0",
-    "react-native-web": "^0.19.13"
+    "start": "npm run dev:mobile",
+    "dev": "concurrently -k -n api,web -c green,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm --prefix server run dev",
+    "dev:web": "npm --prefix web run dev",
+    "mobile": "npm --prefix app run start -- --lan",
+    "mobile:tunnel": "npm --prefix app run start -- --tunnel",
+    "dev:mobile": "concurrently -k -n api,app -c green,cyan \"npm:dev:api\" \"npm:mobile\"",
+    "dev:mobile:web": "concurrently -k -n api,app -c green,cyan \"npm:dev:api\" \"npm --prefix app run web\"",
+    "install:all": "npm install && npm --prefix server install && npm --prefix web install && npm --prefix app install"
   },
   "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.4",
-    "typescript": "^5.7.2",
-    "vite": "^6.0.5"
-  },
-  "overrides": {
-    "image-size": "2.1.0"
+    "concurrently": "^9.2.1"
   }
 }
